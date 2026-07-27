@@ -46,18 +46,7 @@ def generate_study_artifact(
 
 
 def _build_llm(*, settings: Settings, provider: str, model: str, temperature: float):
-    if provider == "openai":
-        if not settings.openai_api_key:
-            raise LLMNotConfiguredError("OPENAI_API_KEY is not configured.")
-        from langchain_openai import ChatOpenAI
-
-        os.environ["OPENAI_API_KEY"] = settings.openai_api_key
-        return ChatOpenAI(model=model, temperature=temperature)
-
-    if not settings.groq_api_key:
-        raise LLMNotConfiguredError("GROQ_API_KEY is not configured.")
-    os.environ["GROQ_API_KEY"] = settings.groq_api_key
-    return ChatGroq(model=model, temperature=temperature)
+    # Code here
 
 
 def _normalize_provider(provider: str) -> str:
